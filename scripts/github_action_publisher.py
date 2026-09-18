@@ -54,7 +54,7 @@ def load_blog_info(blog_key):
 def publish_or_schedule(blog_id, access_token, title, html_content, labels=None, schedule_iso=None, is_draft=False):
     """Publishes or schedules a post via Blogger REST API v3."""
     url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts"
-    if is_draft or schedule_iso:
+    if is_draft:
         url += "?isDraft=true"
 
     body = {
