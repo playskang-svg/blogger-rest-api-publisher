@@ -1,0 +1,45 @@
+{
+  "default_blog": "atttrip",
+  "blogs": {
+    "atttrip": {
+      "id": "3287113241520886880",
+      "name": "아토트립 (반려견 동반 여행정보)",
+      "domain": "https://www.atttrip.com",
+      "niche": "반려견 여행, 애견동반 숙소, 펫캉스",
+      "default_interval_hours": 4,
+      "irregular_jitter_minutes": 25,
+      "categories": [
+        "반려견 숙소",
+        "대중교통 & 항공",
+        "여행 준비 & 안전",
+        "추천 여행지"
+      ]
+    },
+    "suriwiki": {
+      "id": "5571572496232571585",
+      "name": "수리위키 / 꿀팁뉴스",
+      "domain": "",
+      "niche": "생활 수리, 가전 정보, 일상 꿀팁",
+      "default_interval_hours": 4,
+      "irregular_jitter_minutes": 20,
+      "categories": [
+        "생활 수리",
+        "정부 혜택",
+        "생활 꿀팁"
+      ]
+    },
+    "vpn_adbles": {
+      "id": "",
+      "name": "VPN-Adbles",
+      "domain": "",
+      "niche": "VPN 비교, IT 할인, 네트워크 보안",
+      "default_interval_hours": 6,
+      "irregular_jitter_minutes": 30,
+      "categories": [
+        "VPN 추천",
+        "할인 프로모션",
+        "보안 가이드"
+      ]
+    }
+  }
+}

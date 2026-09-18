@@ -1,0 +1,75 @@
+name: Blogger REST API Auto Publisher
+
+on:
+  workflow_dispatch:
+    inputs:
+      blog_key:
+        description: '대상 블로그 선택 (config/blogs.json 키)'
+        required: true
+        default: 'atttrip'
+        type: choice
+        options:
+          - atttrip
+          - suriwiki
+          - vpn_adbles
+      post_file:
+        description: '발행할 HTML 파일 경로 (예: posts/20260918_geoje_dog_stay.html)'
+        required: true
+        type: string
+        default: 'posts/20260918_gapyeong_dog_stay.html'
+      title:
+        description: '포스팅 제목'
+        required: true
+        type: string
+        default: '2026 가평 반려견 동반 숙소 추천 BEST 4'
+      labels:
+        description: '라벨/태그 (쉼표 구분)'
+        required: false
+        type: string
+        default: '반려견 숙소, 애견동반 펜션, 반려견 여행, 아토트립'
+      schedule_hours:
+        description: '현재 시간 기준 예약 발행 지연 시간(시간 단위, 예: 4.0). 0이면 즉시 발행'
+        required: false
+        type: string
+        default: '4.0'
+      is_draft:
+        description: '임시보관(초안)으로만 저장'
+        required: false
+        type: boolean
+        default: false
+
+  # Optional cron trigger (e.g. Run every 4 hours automatically)
+  # schedule:
+  #   - cron: '0 */4 * * *'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Run Blogger REST API Publisher
+        env:
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: |
+          DRAFT_FLAG=""
+          if [ "${{ inputs.is_draft }}" = "true" ]; then
+            DRAFT_FLAG="--draft"
+          fi
+
+          python3 scripts/github_action_publisher.py \
+            --blog "${{ inputs.blog_key }}" \
+            --file "${{ inputs.post_file }}" \
+            --title "${{ inputs.title }}" \
+            --labels "${{ inputs.labels }}" \
+            --schedule-hours "${{ inputs.schedule_hours }}" \
+            $DRAFT_FLAG

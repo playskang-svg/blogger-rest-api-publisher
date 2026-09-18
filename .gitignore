@@ -1,0 +1,17 @@
+# Sensitive OAuth credentials & tokens
+client_secret*.json
+token*.json
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.env
+.venv/
+env/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
